@@ -4,65 +4,113 @@ const fs = require("fs");
 const path = require("path");
 
 const PORT = process.env.PORT || 8080;
+const ROOT = __dirname;
+const PUBLIC = ROOT;
+const TEACHER_USERNAME = process.env.TEACHER_USERNAME;
+const TEACHER_PASSWORD = process.env.TEACHER_PASSWORD;
+
 const server = http.createServer((req, res) => {
-  const file = req.url === "/" ? "/index.html" : decodeURIComponent(req.url.split("?")[0]);
-  const full = path.join(__dirname, file);
-  if (!full.startsWith(__dirname + path.sep) && full !== dirname__) { res.writeHead(403); return res.end("Forbidden"); }
-  fs.readFile(full, (err, data) => {
+  const pathname = decodeURIComponent((req.url || "/").split("?")[0]);
+  const allowed = new Set(["index.html"]);
+  const file = pathname === "/" ? path.join(PUBLIC, "index.html") : path.join(PUBLIC, pathname.replace(/^\\/+/, ""));
+  if (!allowed.has(path.basename(file))) { res.writeHead(404); return res.end("Not found"); }
+  if (!file.startsWith(PUBLIC + path.sep) && file !== path.join(PUBLIC, "index.html")) {
+    res.writeHead(403); return res.end("Forbidden");
+  }
+  fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404); return res.end("Not found"); }
-    const ext = path.extname(full);
-    res.writeHead(200, {"Content-Type": ext === ".html" ? "text/html; charset=utf-8" : "application/octet-stream"});
+    const ext = path.extname(file);
+    const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json" };
+    res.writeHead(200, { "Content-Type": types[ext] || "application/octet-stream" });
     res.end(data);
   });
 });
-const wss = new WebSocket.Server({server});
+
+const wss = new WebSocket.Server({ server });
 const rooms = new Map();
 const send = (ws, data) => { if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(data)); };
-function peersIn(room) { return [...(rooms.get(room)?.values() || [])]; }
+const roomPeers = room => [...(rooms.get(room)?.values() || [])];
+function broadcast(room, data, except) {
+  for (const p of roomPeers(room)) if (p !== except) send(p, data);
+}
+function removePeer(ws) {
+  if (!ws.room) return;
+  const peers = rooms.get(ws.room);
+  if (peers) {
+    peers.delete(ws.id);
+    broadcast(ws.room, { type: "peer-left", id: ws.id }, ws);
+    if (!peers.size) rooms.delete(ws.room);
+  }
+  ws.room = null;
+}
+
 wss.on("connection", ws => {
-  ws.id = Math.random().toString(36).slice(2, 10);
+  ws.id = Math.random().toString(36).slice(2, 12);
+  ws.authenticatedTeacher = false;
   ws.on("message", raw => {
-    let m; try { m = JSON.parse(raw); } catch { return; }
+    let m;
+    try { m = JSON.parse(raw.toString()); } catch { return; }
+
+    if (m.type === "teacher_login") {
+      const configured = Boolean(TEACHER_USERNAME && TEACHER_PASSWORD);
+      const ok = configured && String(m.username || "") === TEACHER_USERNAME &&
+        String(m.password || "") === TEACHER_PASSWORD;
+      ws.authenticatedTeacher = ok;
+      send(ws, { type: "teacher_login_result", ok, message: ok ? "ورود تأیید شد." :
+        (!configured ? "نام کاربری و رمز استاد هنوز در تنظیمات Render تنظیم نشده است." : "نام کاربری یا رمز عبور اشتباه است.") });
+      return;
+    }
+
     if (m.type === "join") {
-      const room = String(m.room || "classroom").slice(0, 60);
-      const name = String(m.name || "دانشجو").slice(0, 40);
-      const role = m.role === "teacher" ? "teacher" : "student";
+      const room = String(m.room || "daneshgah-1").slice(0, 60);
+      const name = String(m.name || "دانشجو").trim().slice(0, 40) || "دانشجو";
+      const role = m.role === "teacher" && ws.authenticatedTeacher ? "teacher" : "student";
       ws.room = room; ws.name = name; ws.role = role; ws.allowed = role === "teacher";
       if (!rooms.has(room)) rooms.set(room, new Map());
       const peers = rooms.get(room);
-      const existing = [...peers.values()].map(p => ({id:p.id,name:p.name,role:p.role,allowed:p.allowed}));
+      const existing = [...peers.values()].map(p => ({ id: p.id, name: p.name, role: p.role, allowed: !!p.allowed }));
       peers.set(ws.id, ws);
-      send(ws, {type:"joined", id:ws.id, peers:existing, role, room});
-      peers.forEach(p => { if (p !== ws) send(p, {type:"peer-joined", peer:{id:ws.id,name,role,allowed:ws.allowed}}); });
+      send(ws, { type: "joined", id: ws.id, room, role, peers: existing });
+      broadcast(room, { type: "peer-joined", peer: { id: ws.id, name, role, allowed: ws.allowed } }, ws);
       return;
     }
-    const peers = rooms.get(ws.room);
-    if (!peers) return;
-    if (m.type === "request-mic" && ws.role === "student") {
-      const teacher = [...peers.values()].find(p => p.role === "teacher");
-      if (teacher) send(teacher,{type:"mic-request",peer:{id:ws.id,name:ws.name}});
-      else send(ws,{type:"notice",message:"هنوز استادی در این اتاق نیست."});
-    } else if (m.type === "mic-decision" && ws.role === "teacher") {
-      const target = peers.get(m.to);
-      if (target && target.role === "student") {
-        target.allowed = !!m.allow;
-        send(target,{type:"mic-permission",allowed:target.allowed});
-        peers.forEach(p => send(p,{type:"peer-update",peer:{id:target.id,name:target.name,role:target.role,allowed:target.allowed}}));
-      }
-    } else if (["offer","answer","ice"].includes(m.type) && typeof m.to === "string") {
-      const target = peers.get(m.to);
-      if (target) send(target,{...m,from:ws.id});
-    } else if (m.type === "chat") {
-      peers.forEach(p => send(p,{type:"chat",name:ws.name,message:String(m.message||"").slice(0,500)}));
-    }
-  });
-  ws.on("close", () => {
+
     if (!ws.room) return;
     const peers = rooms.get(ws.room);
     if (!peers) return;
-    peers.delete(ws.id);
-    peers.forEach(p => send(p,{type:"peer-left",id:ws.id,name:ws.name}));
-    if (!peers.size) rooms.delete(ws.room);
+
+    if (m.type === "request-mic" || m.type === "request_mic") {
+      if (ws.role !== "student") return;
+      const teacher = roomPeers(ws.room).find(p => p.role === "teacher");
+      if (teacher) send(teacher, { type: "mic-request", peer: { id: ws.id, name: ws.name } });
+      else send(ws, { type: "notice", message: "استاد هنوز وارد کلاس نشده است." });
+      return;
+    }
+
+    if (m.type === "mic-decision") {
+      if (ws.role !== "teacher") return;
+      const target = peers.get(String(m.to || ""));
+      if (!target || target.role !== "student") return;
+      target.allowed = !!m.allowed;
+      send(target, { type: "mic-decision", allowed: target.allowed });
+      send(ws, { type: "mic-decision", to: target.id, allowed: target.allowed });
+      broadcast(ws.room, { type: "peer-updated", peer: { id: target.id, name: target.name, role: target.role, allowed: target.allowed } });
+      return;
+    }
+
+    if (m.type === "chat") {
+      const text = String(m.text || "").slice(0, 500);
+      if (text) broadcast(ws.room, { type: "chat", name: ws.name, text }, null);
+      return;
+    }
+
+    if (["offer", "answer", "candidate"].includes(m.type)) {
+      const target = peers.get(String(m.to || ""));
+      if (target) send(target, { ...m, from: ws.id });
+    }
   });
+  ws.on("close", () => removePeer(ws));
+  ws.on("error", () => removePeer(ws));
 });
-server.listen(PORT, () => console.log(`Classyar running on http://localhost:${PORT}`));
+
+server.listen(PORT, "0.0.0.0", () => console.log(`ClassYar running on port ${PORT}`));
