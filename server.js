@@ -12,7 +12,7 @@ const TEACHER_PASSWORD = process.env.TEACHER_PASSWORD;
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent((req.url || "/").split("?")[0]);
   const allowed = new Set(["index.html"]);
-  const file = pathname === "/" ? path.join(PUBLIC, "index.html") : path.join(PUBLIC, pathname.replace(/^\\/+/, ""));
+  const file = pathname === "/" ? path.join(PUBLIC, "index.html") : path.join(PUBLIC, path.basename(pathname));
   if (!allowed.has(path.basename(file))) { res.writeHead(404); return res.end("Not found"); }
   if (!file.startsWith(PUBLIC + path.sep) && file !== path.join(PUBLIC, "index.html")) {
     res.writeHead(403); return res.end("Forbidden");
