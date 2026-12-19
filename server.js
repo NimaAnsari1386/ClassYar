@@ -6,8 +6,8 @@ const path = require("path");
 const PORT = process.env.PORT || 8080;
 const server = http.createServer((req, res) => {
   const file = req.url === "/" ? "/index.html" : decodeURIComponent(req.url.split("?")[0]);
-  const full = path.join(__dirname, "public", file);
-  if (!full.startsWith(path.join(__dirname, "public"))) { res.writeHead(403); return res.end("Forbidden"); }
+  const full = path.join(__dirname, file);
+  if (!full.startsWith(dirname + path.sep) && full !== dirname) { res.writeHead(403); return res.end("Forbidden"); }
   fs.readFile(full, (err, data) => {
     if (err) { res.writeHead(404); return res.end("Not found"); }
     const ext = path.extname(full);
