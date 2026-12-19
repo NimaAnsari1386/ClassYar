@@ -101,7 +101,7 @@ async function handle(d){
 }
 function showEntryError(t){$('entryStatus').textContent=t;$('entryStatus').classList.remove('hidden');$('studentJoin').disabled=false;$('teacherJoin').disabled=false;}
 function startSocketJoin(role){
- myRole=role;myName=(role==='teacher'?$ ('teacherName').value:$('studentName').value).trim();room='daneshgah-1';
+ myRole=role;myName=(role==='teacher'?$('teacherName').value:$('studentName').value).trim();room='daneshgah-1';
  $('entry').classList.add('hidden');$('classRoom').classList.remove('hidden');$('className').textContent='کلاس: '+room;$('identity').textContent=myName+' — '+(role==='teacher'?'استاد':'دانشجو');$('roleBadge').textContent=role==='teacher'?'استاد':'دانشجو';renderRequests();
  const proto=location.protocol==='https:'?'wss:':'ws:';ws=new WebSocket(`${proto}//${location.host}`);
  ws.onopen=()=>{status('متصل شد؛ در حال ورود…');send({type:'join',room,name:myName,role});};
@@ -109,12 +109,38 @@ function startSocketJoin(role){
  ws.onerror=()=>status('خطا در اتصال به سرور.');ws.onclose=()=>{if(joined)status('اتصال قطع شد؛ صفحه را تازه‌سازی کنید.');};
 }
 function studentEnter(){const name=$('studentName').value.trim();if(!name){showEntryError('لطفاً فقط نام خود را وارد کنید.');return;}$('entryStatus').classList.add('hidden');$('studentJoin').disabled=true;myName=name;myRole='student';room='daneshgah-1';startSocketJoin('student');}
-function teacherEnter(){const name=$('teacherName').value.trim(),u=$('username').value.trim(),p=$('password').value;if(!name||!u||!p){showEntryError('نام استاد، نام کاربری و رمز عبور را کامل کنید.');return;}$('entryStatus').classList.add('hidden');$('teacherJoin').disabled=true;myName=name;myRole='teacher';room='daneshgah-1';
- // Authenticate on server before joining. Server must implement teacher_login and return teacher_login_result.
- const proto=location.protocol==='https:'?'wss:':'ws:';ws=new WebSocket(`${proto}//${location.host}`);
- ws.onopen=()=>send({type:'teacher_login',username:u,password:p,name,room});
- ws.onmessage=async e=>{try{const d=JSON.parse(e.data);if(d.type==='teacher_login_result'){if(d.ok||d.success||d.authenticated){ws.close();ws=null;startSocketJoin('teacher');}else{ws.close();ws=null;showEntryError(d.message||'ورود استاد تأیید نشد.');}}else if(d.type==='error'){ws.close();ws=null;showEntryError(d.message||'ورود استاد تأیید نشد.');}}catch(err){console.error(err);}};
- ws.onerror=()=>{showEntryError('اتصال به سرور ناموفق بود.');};ws.onclose=()=>{if(!$('classRoom').classList.contains('hidden'))return;};
+function revealClass(role){
+ $('entry').classList.add('hidden');$('classRoom').classList.remove('hidden');
+ $('className').textContent='کلاس: '+room;$('identity').textContent=myName+' — '+(role==='teacher'?'استاد':'دانشجو');
+ $('roleBadge').textContent=role==='teacher'?'استاد':'دانشجو';renderRequests();
+}
+function teacherEnter(){
+ const name=$('teacherName').value.trim(),u=$('username').value.trim(),p=$('password').value;
+ if(!name||!u||!p){showEntryError('نام استاد، نام کاربری و رمز عبور را کامل کنید.');return;}
+ $('entryStatus').classList.add('hidden');$('teacherJoin').disabled=true;
+ myName=name;myRole='teacher';room='daneshgah-1';
+ const proto=location.protocol==='https:'?'wss:':'ws:';
+ ws=new WebSocket(`${proto}//${location.host}`);
+ ws.onopen=()=>ws.send(JSON.stringify({type:'teacher_login',username:u,password:p,name,room}));
+ ws.onmessage=async e=>{
+  try{
+   const d=JSON.parse(e.data);
+   if(d.type==='teacher_login_result'){
+    if(d.ok){
+     // Keep the authenticated socket: the server authorizes teacher role on this same connection.
+     ws.onmessage=async ev=>{try{await handle(JSON.parse(ev.data));}catch(err){console.error(err);}};
+     revealClass('teacher');
+     status('ورود استاد تأیید شد؛ در حال ورود به کلاس…');
+     send({type:'join',room,name:myName,role:'teacher'});
+    }else{
+     ws.close();ws=null;showEntryError(d.message||'نام کاربری یا رمز عبور استاد صحیح نیست.');
+    }
+   }else if(d.type==='error'){
+    ws.close();ws=null;showEntryError(d.message||'ورود استاد تأیید نشد.');
+   }
+  }catch(err){console.error(err);}
+ };
+ ws.onerror=()=>showEntryError('اتصال به سرور ناموفق بود.');
 }
 $('studentJoin').onclick=studentEnter;$('teacherJoin').onclick=teacherEnter;
 $('requestMic').onclick=()=>{if(myRole==='teacher')return;send({type:'request-mic'});$('micStatus').textContent='درخواست اجازهٔ صحبت ارسال شد؛ منتظر استاد بمانید.';};
