@@ -268,5 +268,5 @@ wss.on("connection", ws => {
 });
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log(ClassYar running on port ${PORT});
+  console.log(ClassYar running on port ${PORT}');
 });
