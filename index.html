@@ -119,8 +119,8 @@ function teacherEnter(){
  if(!name||!u||!p){showEntryError('نام استاد، نام کاربری و رمز عبور را کامل کنید.');return;}
  $('entryStatus').classList.add('hidden');$('teacherJoin').disabled=true;
  myName=name;myRole='teacher';room='daneshgah-1';
- const proto=location.protocol==='https:'?'wss:':'ws:';
- ws=new WebSocket(`${proto}//${location.host}`);
+ const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+ws = new WebSocket(`${proto}//${location.host}`);
  ws.onopen=()=>ws.send(JSON.stringify({type:'teacher_login',username:u,password:p,name,room}));
  ws.onmessage=async e=>{
   try{
