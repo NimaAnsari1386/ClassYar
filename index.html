@@ -103,7 +103,10 @@ function showEntryError(t){$('entryStatus').textContent=t;$('entryStatus').class
 function startSocketJoin(role){
  myRole=role;myName=(role==='teacher'?$('teacherName').value:$('studentName').value).trim();room='daneshgah-1';
  $('entry').classList.add('hidden');$('classRoom').classList.remove('hidden');$('className').textContent='کلاس: '+room;$('identity').textContent=myName+' — '+(role==='teacher'?'استاد':'دانشجو');$('roleBadge').textContent=role==='teacher'?'استاد':'دانشجو';renderRequests();
- const proto=location.protocol==='https:'?'wss:':ws = new WebSocket(`${proto}//${location.host}`);
+ 
+const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+ws = new WebSocket(`${proto}//${location.host}`);
+
  ws.onopen=()=>{status('متصل شد؛ در حال ورود…');send({type:'join',room,name:myName,role});};
  ws.onmessage=async e=>{try{await handle(JSON.parse(e.data));}catch(err){console.error(err);}};
  ws.onerror=()=>status('خطا در اتصال به سرور.');ws.onclose=()=>{if(joined)status('اتصال قطع شد؛ صفحه را تازه‌سازی کنید.');};
