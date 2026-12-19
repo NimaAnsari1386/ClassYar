@@ -4,8 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 const PORT = process.env.PORT || 8080;
-const full = path.join(__dirname, file);
-const PUBLIC = ROOT;
+const PUBLIC = __dirname;
 const TEACHER_USERNAME = process.env.TEACHER_USERNAME;
 const TEACHER_PASSWORD = process.env.TEACHER_PASSWORD;
 
