@@ -147,8 +147,7 @@ $('requestMic').onclick=()=>{if(myRole==='teacher')return;send({type:'request-mi
 $('micToggle').onclick=()=>{if($('micToggle').dataset.on==='1')disableMic();else enableMic();};
 $('sendChat').onclick=()=>{const t=$('chatInput').value.trim();if(!t)return;send({type:'chat',name:myName,text:t,room});chat('شما',t);$('chatInput').value='';};
 $('chatInput').onkeydown=e=>{if(e.key==='Enter')$('sendChat').click();};
-$('leave').onclick=()=>{disableMic();localStream?.getTracks().forEach(t=>t.stop());pcs.forEach(pc=>pc.close());ws?.close();location.reload();}; $('requestMic').addEventListener('click', () => {
-  send({ type: 'request-mic' });
+$('leave').onclick=()=>{disableMic();localStream?.getTracks().forEach(t=>t.stop());pcs.forEach(pc=>pc.close());ws?.close();location.reload();};
 });
 })();
 </script>
