@@ -12,7 +12,7 @@ const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent((req.url || "/").split("?")[0]);
   const filename = path.basename(pathname);
 
-  if (filename !== "index.html" || (pathname !== "/" && pathname !== "/index.html")) {
+  if (pathname !== "/" && pathname !== "/index.html") {
     res.writeHead(404);
     return res.end("Not found");
   }
