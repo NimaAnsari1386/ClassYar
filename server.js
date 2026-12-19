@@ -111,7 +111,7 @@ wss.on("connection", ws => {
       removePeer(ws);
 
       const room = String(m.room || "daneshgah-1").slice(0, 60);
-      const name = String(m.name  "دانشجو").trim().slice(0, 40)  "دانشجو";
+      const name = String(m.name || "دانشجو").trim().slice(0, 40) || "دانشجو";
       const role =
         m.role === "teacher" && ws.authenticatedTeacher
           ? "teacher"
