@@ -1,41 +1,128 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>کلاس‌یار | کلاس آنلاین</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f3f6fb;color:#172033}header{background:#193b70;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center}main{max-width:1000px;margin:24px auto;padding:0 16px}.card{background:white;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 5px 18px #17203310}h1{font-size:22px;margin:0}h2{font-size:18px;margin-top:0}input,button{font:inherit;padding:11px;border-radius:9px;border:1px solid #ccd5e2}input{max-width:100%;width:100%;margin:5px 0 12px}button{cursor:pointer;background:#2458a6;color:white;border:0;margin:3px}button.secondary{background:#e8eef8;color:#18365f}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#messages{height:180px;overflow:auto;background:#f7f9fc;padding:10px;border-radius:8px}.muted{color:#667085;font-size:13px}.person{padding:8px;border-bottom:1px solid #edf0f5}.hidden{display:none}.status{font-size:13px;color:#2458a6}audio.remote{display:none}
-</style></head>
+:root{font-family:Tahoma,Arial,sans-serif;color:#172033;background:#f2f5fb}*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #e1e7f0;padding:16px 5%;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:23px;color:#3159d9}.sub{color:#69758c;font-size:13px}main{max-width:1120px;margin:26px auto;padding:0 16px}.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:white;border:1px solid #e1e7f0;border-radius:18px;padding:22px;box-shadow:0 8px 24px #17203308}.card h2{margin:0 0 8px;font-size:20px}.desc{font-size:13px;color:#718096;line-height:1.9;margin:0 0 16px}label{display:block;font-size:13px;margin:12px 0 7px;color:#4c5870}input{width:100%;padding:12px;border:1px solid #d5deeb;border-radius:11px;font:inherit;outline:none}input:focus{border-color:#3159d9}button{border:0;border-radius:11px;padding:12px 16px;background:#3159d9;color:#fff;font:inherit;font-weight:bold;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.full{width:100%;margin-top:16px}.soft{background:#eaf0ff;color:#2449bd}.red{background:#d94352}.green{background:#14845c}.hidden{display:none!important}.status{background:#f5f7fb;border-radius:11px;padding:10px 12px;font-size:13px;color:#56627a;line-height:1.8;margin-top:12px}.class-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.class-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.people{display:flex;flex-direction:column;gap:8px}.person{display:flex;align-items:center;gap:10px;border:1px solid #e7ebf3;border-radius:12px;padding:10px}.avatar{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e9efff;color:#3159d9;font-weight:bold}.pinfo{flex:1;min-width:0}.pname{font-weight:bold;overflow-wrap:anywhere}.prole{font-size:12px;color:#748098;margin-top:4px}.tag{font-size:11px;background:#eff2f8;padding:5px 8px;border-radius:20px;white-space:nowrap}.empty{padding:18px;text-align:center;border:1px dashed #d5deeb;border-radius:12px;color:#8590a5;font-size:13px}.tiny{font-size:12px;color:#7a859a;line-height:1.8}#chatLog{height:210px;overflow:auto;background:#f7f9fd;border:1px solid #edf0f6;border-radius:12px;padding:10px;margin:14px 0}.msg{background:#fff;padding:9px 11px;border-radius:10px;margin-bottom:8px;overflow-wrap:anywhere}.msg b{color:#3159d9}.chatbar{display:flex;gap:8px}.chatbar input{flex:1;min-width:0}.chatbar button{flex:none}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1;min-width:135px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.count{background:#eaf0ff;color:#3159d9;border-radius:20px;padding:5px 10px;font-size:12px}@media(max-width:720px){.entry-grid,.class-grid{grid-template-columns:1fr}header{padding:14px 18px}.card{padding:17px}main{margin:16px auto}}
+</style>
+</head>
 <body>
-<header><h1>🎓 کلاس‌یار</h1><span>کلاس آنلاین در مرورگر</span></header>
+<header><div class="brand">🎓 کلاس‌یار</div><div class="sub">کلاس آنلاین صوتی</div></header>
 <main>
-<section class="card"><h2>ورود به کلاس</h2><div class="grid"><div><label>نام شما</label><input id="name" placeholder="مثلاً سارا"></div><div><label>کد کلاس</label><input id="room" placeholder="مثلاً daneshgah-1"></div></div><div class="row"><button id="join">ورود به‌عنوان مهمان</button><button class="secondary" id="copy">کپی لینک این کلاس</button></div><p class="muted">برای صدا، سایت را با HTTPS باز کنید و در مرورگر اجازه میکروفون بدهید. این نسخه آزمایشی است.</p></section>
-<section class="card hidden" id="teacherBox"><h2>ورود استاد</h2><div class="grid"><div><label>نام کاربری استاد</label><input id="username" autocomplete="username"></div><div><label>رمز عبور استاد</label><input id="password" type="password" autocomplete="current-password"></div></div><button id="teacherLogin">ورود استاد</button> <span id="teacherStatus" class="status"></span></section>
-<div class="grid"><section class="card"><h2>افراد حاضر</h2><div id="people" class="muted">هنوز وارد کلاس نشده‌اید.</div><p id="attendance" class="muted"></p></section><section class="card"><h2>صدا و درخواست صحبت</h2><div class="row"><button id="mic" disabled>روشن/خاموش کردن میکروفون</button><button id="request" disabled>درخواست صحبت</button></div><p id="audioStatus" class="status">ابتدا وارد کلاس شوید.</p><div id="requests"></div><div id="remoteAudios"></div></section></div>
-<section class="card"><h2>گفت‌وگوی کلاسی</h2><div id="messages"></div><div class="row" style="margin-top:10px"><input id="chatInput" placeholder="پیام خود را بنویسید"><button id="send" disabled>ارسال</button></div></section>
+<section id="entry">
+<div style="text-align:center;margin-bottom:20px"><h1 style="font-size:25px;margin:0 0 8px">به کلاس‌یار خوش آمدید</h1><div class="sub">نقش خود را انتخاب کنید تا وارد کلاس شوید.</div></div>
+<div class="entry-grid">
+<div class="card">
+<h2>ورود دانشجو</h2><p class="desc">دانشجو فقط نامش را وارد می‌کند و بدون نام کاربری و رمز عبور وارد کلاس می‌شود.</p>
+<label for="studentName">نام و نام خانوادگی</label><input id="studentName" maxlength="40" placeholder="نام خود را بنویسید">
+
+<button class="full" id="studentJoin">ورود به‌عنوان دانشجو</button>
+</div>
+<div class="card">
+<h2>ورود استاد</h2><p class="desc">استاد ابتدا نام خود را وارد می‌کند، سپس نام کاربری و رمز عبور استاد را می‌نویسد.</p>
+<label for="teacherName">نام استاد</label><input id="teacherName" maxlength="40" placeholder="نام استاد">
+
+<label for="username">نام کاربری استاد</label><input id="username" autocomplete="username" placeholder="نام کاربری">
+<label for="password">رمز عبور استاد</label><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور">
+<button class="full" id="teacherJoin">ورود به‌عنوان استاد</button>
+<p class="tiny">ورود استاد باید توسط سرور تأیید شود؛ صرفاً مخفی کردن این فرم امنیت ایجاد نمی‌کند.</p>
+</div>
+</div><div id="entryStatus" class="status hidden"></div>
+</section>
+<section id="classRoom" class="hidden">
+<div class="card">
+<div class="class-top"><div><h2 id="className" style="margin:0 0 6px">کلاس آنلاین</h2><div class="sub" id="identity"></div></div><button id="leave" class="red">خروج از کلاس</button></div>
+<div class="status" id="status">در حال اتصال…</div>
+<div class="actions"><button id="requestMic" class="soft">درخواست اجازهٔ صحبت</button><button id="micToggle" disabled>میکروفون خاموش</button></div><div class="tiny" id="micStatus">دانشجو فقط پس از اجازهٔ استاد می‌تواند میکروفونش را روشن کند.</div>
+</div>
+<div class="class-grid">
+<div class="card"><div class="section-title"><h2 style="margin:0">افراد حاضر</h2><span class="count" id="peopleCount">۰ نفر</span></div><div id="peopleList" class="people"><div class="empty">فهرست افراد حاضر پس از اتصال نمایش داده می‌شود.</div></div></div>
+<div class="card"><div class="section-title"><h2 style="margin:0">درخواست‌های صحبت</h2><span class="tag" id="roleBadge">دانشجو</span></div><div id="requests" class="people"><div class="empty">درخواستی ثبت نشده است.</div></div></div>
+</div>
+<div class="card" style="margin-top:18px"><h2>گفت‌وگوی کلاسی</h2><div id="chatLog"><div class="tiny">پیام‌های کلاس در این قسمت نمایش داده می‌شوند.</div></div><div class="chatbar"><input id="chatInput" maxlength="500" placeholder="پیام خود را بنویسید…"><button id="sendChat">ارسال پیام</button></div></div>
+</section>
 </main>
 <script>
-const $=id=>document.getElementById(id);const params=new URLSearchParams(location.search);$('room').value=params.get('room')||'daneshgah-1';
-let ws,myId,role='guest',localStream=null,micOn=false,allowed=false,joined=false;const peers=new Map();const rtcConfig={iceServers:[{urls:'stun:stun.l.google.com:19302'}]};
-function status(t){$('audioStatus').textContent=t}function send(data){if(ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify(data))}
-function addMessage(name,text){const div=document.createElement('div');div.textContent=name+': '+text;$('messages').appendChild(div);$('messages').scrollTop=$('messages').scrollHeight}
-function renderPeople(list){$('people').innerHTML='';list.forEach(p=>{const d=document.createElement('div');d.className='person';d.textContent=p.name+(p.role==='teacher'?' (استاد)':'')+(p.speaking?' — اجازه صحبت دارد':'');$('people').appendChild(d)});$('attendance').textContent='تعداد افراد حاضر: '+list.length;const ids=new Set(list.map(p=>p.id).filter(id=>id&&id!==myId));for(const [id,p] of peers){if(!ids.has(id)){try{p.pc.close()}catch{};p.audio.remove();peers.delete(id)}}for(const id of ids)ensurePeer(id).then(p=>{if(myId&&myId.localeCompare(id)<0&&p.pc.signalingState==='stable'&&!p.pc.localDescription){makeOffer(id,p).catch(()=>{})}}).catch(()=>{});}
-function ensurePeer(id){if(peers.has(id))return Promise.resolve(peers.get(id));const pc=new RTCPeerConnection(rtcConfig);const transceiver=pc.addTransceiver('audio',{direction:'sendrecv'});const audio=document.createElement('audio');audio.className='remote';audio.autoplay=true;audio.playsInline=true;$('remoteAudios').appendChild(audio);const peer={pc,sender:transceiver.sender,audio,pendingIce:[]};peers.set(id,peer);
-pc.onicecandidate=e=>{if(e.candidate)send({type:'ice',to:id,candidate:e.candidate})};pc.ontrack=e=>{if(e.streams&&e.streams[0])audio.srcObject=e.streams[0];else{if(!audio.srcObject)audio.srcObject=new MediaStream();audio.srcObject.addTrack(e.track)}audio.play().catch(()=>status('برای شنیدن صدا، یک بار داخل صفحه کلیک کنید.'))};pc.onconnectionstatechange=()=>{if(pc.connectionState==='failed')status('اتصال صوتی ناموفق شد؛ ممکن است شبکه به TURN نیاز داشته باشد.');else if(pc.connectionState==='connected')status('اتصال صوتی برقرار شد.')};return Promise.resolve(peer)}
-async function makeOffer(id,p){if(p.pc.signalingState!=='stable')return;const offer=await p.pc.createOffer();await p.pc.setLocalDescription(offer);send({type:'offer',to:id,sdp:p.pc.localDescription})}
-async function applyLocalTrack(){for(const p of peers.values()){try{await p.sender.replaceTrack(localStream&&localStream.getAudioTracks()[0]&&(role==='teacher'||allowed)&&micOn?localStream.getAudioTracks()[0]:null)}catch(e){console.warn('replaceTrack failed',e)}}if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=micOn&&(role==='teacher'||allowed))}
-async function startMic(){if(!localStream){localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});}await applyLocalTrack()}
-function connect(){if(joined||ws&&ws.readyState===WebSocket.CONNECTING)return;const proto=location.protocol==='https:'?'wss':'ws';ws=new WebSocket(`${proto}://${location.host}`);ws.onopen=()=>send({type:'join',name:$('name').value||'مهمان',room:$('room').value||'classroom'});ws.onmessage=async e=>{const m=JSON.parse(e.data);try{
-if(m.type==='joined'){myId=m.id renderPeople(m.participants || []) ;joined=true;$('teacherBox').classList.remove('hidden');$('mic').disabled=false;$('request').disabled=false;$('send').disabled=false;status('به کلاس متصل شدید. برای صدای زنده، میکروفون را روشن کنید.')}
-if(m.type==='participants')renderPeople(m.participants||[]);if(m.type==='chat')addMessage(m.name,m.text);if(m.type==='error')status(m.message);
-if(m.type==='teacher_login_result'){$('teacherStatus').textContent=m.ok?'ورود استاد موفق بود.':m.message;if(m.ok){role='teacher';allowed=true;$('request').disabled=true;await applyLocalTrack()}}
-if(m.type==='speak_request'&&role==='teacher'){const b=document.createElement('div');b.className='person';const t=document.createElement('span');t.textContent=m.name+' درخواست صحبت دارد. ';const yes=document.createElement('button');yes.textContent='اجازه بده';yes.onclick=()=>{send({type:'grant_speak',id:m.id,allow:true});b.remove()};const no=document.createElement('button');no.textContent='رد';no.className='secondary';no.onclick=()=>{send({type:'grant_speak',id:m.id,allow:false});b.remove()};b.append(t,yes,no);$('requests').appendChild(b)}
-if(m.type==='speak_permission'){allowed=!!m.allow;if(!allowed)micOn=false;$('mic').textContent=micOn?'خاموش کردن میکروفون':'روشن کردن میکروفون';await applyLocalTrack();status(allowed?'اجازه صحبت دارید؛ برای فعال کردن میکروفون دکمه را بزنید.':'اجازه صحبت ندارید.')}
-if(m.type==='offer'&&m.from){const p=await ensurePeer(m.from);await p.pc.setRemoteDescription(m.sdp);for(const c of p.pendingIce.splice(0))await p.pc.addIceCandidate(c);const answer=await p.pc.createAnswer();await p.pc.setLocalDescription(answer);send({type:'answer',to:m.from,sdp:p.pc.localDescription});}
-if(m.type==='answer'&&m.from){const p=peers.get(m.from);if(p){await p.pc.setRemoteDescription(m.sdp);for(const c of p.pendingIce.splice(0))await p.pc.addIceCandidate(c)}}
-if(m.type==='ice'&&m.from&&m.candidate){const p=await ensurePeer(m.from);if(p.pc.remoteDescription)await p.pc.addIceCandidate(m.candidate);else p.pendingIce.push(m.candidate)}
-}catch(err){console.error(err);status('خطا در اتصال صوتی؛ صفحه را تازه‌سازی و دوباره امتحان کنید.')}};ws.onclose=()=>{joined=false;status('ارتباط قطع شد. صفحه را دوباره بارگذاری کنید.')};ws.onerror=()=>status('خطا در ارتباط با سرور. صفحه را دوباره بارگذاری کنید.')}
-$('join').onclick=connect;$('teacherLogin').onclick=()=>send({type:'teacher_login',username:$('username').value,password:$('password').value});$('send').onclick=()=>{const t=$('chatInput').value.trim();if(t){send({type:'chat',text:t});addMessage('شما',t);$('chatInput').value=''}};$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});$('request').onclick=()=>{send({type:'request_speak'});status('درخواست صحبت برای استاد فرستاده شد.')};
-$('mic').onclick=async()=>{if(role!=='teacher'&&!allowed){status('ابتدا باید استاد اجازه صحبت بدهد.');return}try{if(!micOn){await startMic();micOn=true}else{micOn=false}await applyLocalTrack();$('mic').textContent=micOn?'خاموش کردن میکروفون':'روشن کردن میکروفون';status(micOn?'میکروفون روشن است؛ اگر طرف مقابل صدا ندارد، بررسی کنید که او هم وارد کلاس شده باشد.':'میکروفون خاموش است.')}catch(e){console.error(e);status('دسترسی به میکروفون ممکن نشد؛ اجازه مرورگر و HTTPS را بررسی کنید.')}};
-$('copy').onclick=async()=>{const u=new URL(location.href);u.searchParams.set('room',$('room').value||'daneshgah-1');try{await navigator.clipboard.writeText(u.href);status('لینک کلاس کپی شد.')}catch{prompt('لینک کلاس را کپی کنید:',u.href)}};
-</script></body></html>
+(()=>{
+const $=id=>document.getElementById(id);
+let ws=null,myId=null,myName='',myRole='student',room='',allowedToSpeak=false,localStream=null,joined=false;
+const people=new Map(),requests=new Map(),pcs=new Map(),candidateQueue=new Map();
+const rtc={iceServers:[{urls:'stun:stun.l.google.com:19302'}]};
+const send=o=>{if(ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify(o));};
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function status(t){$('status').textContent=t;}
+function renderPeople(){
+ const box=$('peopleList');box.innerHTML='';const list=[...people.values()];
+ if(myId&&!people.has(myId))list.push({id:myId,name:myName,role:myRole,allowed:allowedToSpeak});
+ $('peopleCount').textContent=list.length+' نفر';
+ if(!list.length){box.innerHTML='<div class="empty">فعلاً کسی وارد کلاس نشده است.</div>';return;}
+ list.sort((a,b)=>(a.role==='teacher'?-1:0)-(b.role==='teacher'?-1:0));
+ for(const p of list){const el=document.createElement('div');el.className='person';
+  el.innerHTML=`<div class="avatar">${safe((p.name||'?').slice(0,1))}</div><div class="pinfo"><div class="pname">${safe(p.name||'مهمان')}${p.id===myId?' (شما)':''}</div><div class="prole">${p.role==='teacher'?'استاد':'دانشجو / مهمان'}</div></div><span class="tag">${p.role==='teacher'?'استاد':'حاضر'}</span>${myRole==='teacher'&&p.role!=='teacher'&&p.id!==myId?`<button class="soft allow" data-id="${safe(p.id)}">${p.allowed?'لغو اجازه':'اجازهٔ صحبت'}</button>`:''}`;
+  box.appendChild(el);
+ }
+ box.querySelectorAll('.allow').forEach(b=>b.onclick=()=>{const p=people.get(b.dataset.id);if(!p)return;send({type:'mic-decision',to:p.id,allowed:!p.allowed});p.allowed=!p.allowed;renderPeople();});
+}
+function renderRequests(){
+ const box=$('requests');box.innerHTML='';
+ if(myRole!=='teacher'){box.innerHTML='<div class="empty">اگر نیاز به صحبت دارید، «درخواست اجازهٔ صحبت» را بزنید.</div>';return;}
+ if(!requests.size){box.innerHTML='<div class="empty">درخواستی ثبت نشده است.</div>';return;}
+ for(const [id,p] of requests){const el=document.createElement('div');el.className='person';el.innerHTML=`<div class="pinfo"><div class="pname">${safe(p.name||'دانشجو')}</div><div class="prole">درخواست اجازهٔ صحبت</div></div><button class="green">اجازه دادن</button>`;el.querySelector('button').onclick=()=>{send({type:'mic-decision',to:id,allowed:true});allowedToSpeak=true;const old=people.get(id);if(old)people.set(id,{...old,allowed:true});requests.delete(id);renderRequests();renderPeople();};box.appendChild(el);}
+}
+function chat(name,text){const box=$('chatLog');if(box.querySelector('.tiny'))box.innerHTML='';const el=document.createElement('div');el.className='msg';el.innerHTML=`<b>${safe(name)}:</b> ${safe(text)}`;box.appendChild(el);box.scrollTop=box.scrollHeight;}
+async function peer(id){if(pcs.has(id))return pcs.get(id);const pc=new RTCPeerConnection(rtc);pcs.set(id,pc);
+ if(localStream&&allowedToSpeak)localStream.getAudioTracks().forEach(t=>pc.addTrack(t,localStream));
+ pc.onicecandidate=e=>{if(e.candidate)send({type:'candidate',to:id,candidate:e.candidate});};
+ pc.ontrack=e=>{let a=$('audio-'+id);if(!a){a=document.createElement('audio');a.id='audio-'+id;a.autoplay=true;a.playsInline=true;document.body.appendChild(a);}a.srcObject=e.streams[0];a.play().catch(()=>{});};
+ return pc;}
+async function offerTo(id){try{const pc=await peer(id);if(pc.signalingState!=='stable')return;const o=await pc.createOffer();await pc.setLocalDescription(o);send({type:'offer',to:id,sdp:pc.localDescription});}catch(e){console.warn(e);}}
+async function enableMic(){if(myRole!=='teacher'&&!allowedToSpeak){$('micStatus').textContent='ابتدا باید استاد اجازهٔ صحبت بدهد.';return;}
+ try{if(!navigator.mediaDevices?.getUserMedia)throw Error('میکروفون در این مرورگر در دسترس نیست');if(!localStream)localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
+ localStream.getAudioTracks().forEach(t=>t.enabled=true);
+ for(const [id,pc] of pcs){if(!pc.getSenders().some(s=>s.track?.kind==='audio'))localStream.getAudioTracks().forEach(t=>pc.addTrack(t,localStream));if(pc.signalingState==='stable')await offerTo(id);}
+ $('micToggle').textContent='خاموش کردن میکروفون';$('micToggle').dataset.on='1';$('micStatus').textContent='میکروفون روشن است.';
+ }catch(e){$('micStatus').textContent='دسترسی به میکروفون ناموفق بود. اجازهٔ میکروفون مرورگر را بررسی کنید.';console.error(e);}}
+function disableMic(){if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=false);$('micToggle').textContent='روشن کردن میکروفون';$('micToggle').dataset.on='0';$('micStatus').textContent='میکروفون خاموش است.';}
+async function handle(d){
+ if(d.type==='joined'){myId=d.id||myId;joined=true;(d.peers||[]).forEach(p=>{if(p.id)people.set(p.id,{...p});});people.set(myId,{id:myId,name:myName,role:myRole,allowed:allowedToSpeak});renderPeople();status('با موفقیت وارد کلاس شدید.');$('micToggle').disabled=false;$('requestMic').disabled=myRole==='teacher';for(const p of d.peers||[])if(p.id&&p.id!==myId)await offerTo(p.id);return;}
+ if(d.type==='peer-joined'){const p=d.peer||d.person;if(p?.id){people.set(p.id,{...p});renderPeople();if(myRole==='teacher')await offerTo(p.id);}return;}
+ if(d.type==='peer-left'){const id=d.id||d.peerId;if(id){people.delete(id);requests.delete(id);pcs.get(id)?.close();pcs.delete(id);$('audio-'+id)?.remove();renderPeople();renderRequests();}return;}
+ if(d.type==='participants'){(d.participants||d.peers||[]).forEach(p=>{if(p.id)people.set(p.id,{...p});});renderPeople();return;}
+ if(d.type==='offer'){const id=d.from||d.id||d.peer?.id;if(!id)return;try{const pc=await peer(id);await pc.setRemoteDescription(d.sdp);for(const c of candidateQueue.get(id)||[])await pc.addIceCandidate(c);candidateQueue.delete(id);const a=await pc.createAnswer();await pc.setLocalDescription(a);send({type:'answer',to:id,sdp:pc.localDescription});}catch(e){console.warn(e);}return;}
+ if(d.type==='answer'){const id=d.from||d.id||d.peer?.id,pc=pcs.get(id);if(pc)try{await pc.setRemoteDescription(d.sdp);for(const c of candidateQueue.get(id)||[])await pc.addIceCandidate(c);candidateQueue.delete(id);}catch(e){console.warn(e);}return;}
+ if(d.type==='candidate'){const id=d.from||d.id||d.peer?.id;if(!id||!d.candidate)return;const pc=pcs.get(id);try{if(pc?.remoteDescription)await pc.addIceCandidate(d.candidate);else{if(!candidateQueue.has(id))candidateQueue.set(id,[]);candidateQueue.get(id).push(d.candidate);}}catch(e){console.warn(e);}return;}
+ if(d.type==='chat'||d.type==='chat-message')chat(d.name||people.get(d.from)?.name||'مهمان',d.text||d.message||'');
+ if(d.type==='mic-request'){const p=d.peer||d.person||{};const id=p.id||d.from;if(id){requests.set(id,{...p,id,name:p.name||d.name||'دانشجو'});renderRequests();}}
+ if(d.type==='mic-decision'||d.type==='speak-permission'){allowedToSpeak=!!(d.allowed??d.permitted);if(allowedToSpeak){$('micStatus').textContent='استاد اجازهٔ صحبت داده است؛ حالا می‌توانید میکروفون را روشن کنید.';}else{disableMic();$('micStatus').textContent='اجازهٔ صحبت فعال نیست.';}}
+ if(d.type==='teacher_login_result'){if(d.ok||d.success||d.authenticated){startSocketJoin('teacher');}else{showEntryError(d.message||'نام کاربری یا رمز عبور استاد صحیح نیست.');}return;}
+ if(d.type==='notice'||d.type==='error')status(d.message||d.text||'پیامی از سرور دریافت شد.');
+}
+function showEntryError(t){$('entryStatus').textContent=t;$('entryStatus').classList.remove('hidden');$('studentJoin').disabled=false;$('teacherJoin').disabled=false;}
+function startSocketJoin(role){
+ myRole=role;myName=(role==='teacher'?$ ('teacherName').value:$('studentName').value).trim();room='daneshgah-1';
+ $('entry').classList.add('hidden');$('classRoom').classList.remove('hidden');$('className').textContent='کلاس: '+room;$('identity').textContent=myName+' — '+(role==='teacher'?'استاد':'دانشجو');$('roleBadge').textContent=role==='teacher'?'استاد':'دانشجو';renderRequests();
+ const proto=location.protocol==='https:'?'wss:':'ws:';ws=new WebSocket(`${proto}//${location.host}`);
+ ws.onopen=()=>{status('متصل شد؛ در حال ورود…');send({type:'join',room,name:myName,role});};
+ ws.onmessage=async e=>{try{await handle(JSON.parse(e.data));}catch(err){console.error(err);}};
+ ws.onerror=()=>status('خطا در اتصال به سرور.');ws.onclose=()=>{if(joined)status('اتصال قطع شد؛ صفحه را تازه‌سازی کنید.');};
+}
+function studentEnter(){const name=$('studentName').value.trim();if(!name){showEntryError('لطفاً فقط نام خود را وارد کنید.');return;}$('entryStatus').classList.add('hidden');$('studentJoin').disabled=true;myName=name;myRole='student';room='daneshgah-1';startSocketJoin('student');}
+function teacherEnter(){const name=$('teacherName').value.trim(),u=$('username').value.trim(),p=$('password').value;if(!name||!u||!p){showEntryError('نام استاد، نام کاربری و رمز عبور را کامل کنید.');return;}$('entryStatus').classList.add('hidden');$('teacherJoin').disabled=true;myName=name;myRole='teacher';room='daneshgah-1';
+ // Authenticate on server before joining. Server must implement teacher_login and return teacher_login_result.
+ const proto=location.protocol==='https:'?'wss:':'ws:';ws=new WebSocket(`${proto}//${location.host}`);
+ ws.onopen=()=>send({type:'teacher_login',username:u,password:p,name,room});
+ ws.onmessage=async e=>{try{const d=JSON.parse(e.data);if(d.type==='teacher_login_result'){if(d.ok||d.success||d.authenticated){ws.close();ws=null;startSocketJoin('teacher');}else{ws.close();ws=null;showEntryError(d.message||'ورود استاد تأیید نشد.');}}else if(d.type==='error'){ws.close();ws=null;showEntryError(d.message||'ورود استاد تأیید نشد.');}}catch(err){console.error(err);}};
+ ws.onerror=()=>{showEntryError('اتصال به سرور ناموفق بود.');};ws.onclose=()=>{if(!$('classRoom').classList.contains('hidden'))return;};
+}
+$('studentJoin').onclick=studentEnter;$('teacherJoin').onclick=teacherEnter;
+$('requestMic').onclick=()=>{if(myRole==='teacher')return;send({type:'request-mic'});$('micStatus').textContent='درخواست اجازهٔ صحبت ارسال شد؛ منتظر استاد بمانید.';};
+$('micToggle').onclick=()=>{if($('micToggle').dataset.on==='1')disableMic();else enableMic();};
+$('sendChat').onclick=()=>{const t=$('chatInput').value.trim();if(!t)return;send({type:'chat',name:myName,text:t,room});chat('شما',t);$('chatInput').value='';};
+$('chatInput').onkeydown=e=>{if(e.key==='Enter')$('sendChat').click();};
+$('leave').onclick=()=>{disableMic();localStream?.getTracks().forEach(t=>t.stop());pcs.forEach(pc=>pc.close());ws?.close();location.reload();};
+})();
+</script>
+</body>
+</html>
